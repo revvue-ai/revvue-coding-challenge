@@ -1,47 +1,96 @@
-# Revvue AI - coding challenge
+# Reviews Dashboard
 
-## Overview
+A reviews dashboard application built with React and TypeScript that fetches review data from a GraphQL API.
 
-Develop a simple reviews dashboard application using React and TypeScript that fetches review data from our GraphQL API and displays it to the user. The application should have the following features:
+## Features
 
-1. **Display Reviews**: If Search field is empty, fetch and display a list of reviews from the API. As a start you can limit the number of reviews to 5.
-2. **Review Information**: Show review content, ratings, and other relevant review data.
-3. **Fetch More Reviews**: Give user ability to see more reviews if they want to.
-4. **Reviews Search**: Allow users to search for reviews and display filtered results in the same list.
+- Display reviews from GraphQL API (5 reviews per page)
+- Review information including ratings, content, author, date, and helpfulness
+- Search functionality with debounced input
+- Load more reviews with pagination
+- Modern responsive UI
+- Error handling with user-friendly messages
+- Verified review indicators
 
----
+## Architecture
 
-## Non-Functional Requirements
-
-1. **Code Quality**: Code should be clean, easy to digest, and follow best practices.
-2. **Testing**: Provide unit tests for key components and functionality.
-3. **Performance**: The application should be optimized for performance, especially during rendering and API calls.
-
----
-
-## Implementation Guidelines
-
-1. **Reviews API**: Use our GraphQL API (https://app.revvue.ai/graphql/) to fetch review data. Use query `dummyReviews` to get necessary data.
-2. **Component Decomposition**: Break down the UI into reusable components.
-3. **Error Handling**: Implement robust error handling for network requests and user inputs.
-4. **State Management**: Efficiently manage the state of the application.
-
----
-
-## Deliverables
-Please note that this coding challenge is **not limited on time** and you can work on it over multiple sessions.
-
-A single compressed file or commits to git repository containing the following:
-
-1. A fully functional React / Typescript application.
-2. Vitest unit tests covering critical paths of the application.
-3. Readme file explaining approach and critical parts of the code.
-
----
-
-## Setup
-
-```bash
-npm install
-npm run dev
+### Component Structure
 ```
+src/
+├── components/
+│   ├── ReviewCard.tsx
+│   ├── ReviewsList.tsx
+│   ├── SearchBar.tsx
+│   ├── ErrorBoundary.tsx
+│   └── ErrorMessage.tsx
+├── hooks/
+│   └── useReviews.ts
+├── types/
+│   └── review.ts
+└── test/
+    └── setup.ts
+```
+
+### Technical Decisions
+
+1. Custom hook pattern for state management
+2. Component composition for modularity
+3. Debounced search (300ms) for performance
+4. Error boundaries for graceful error handling
+5. TypeScript for type safety
+
+## Testing
+
+The application includes unit tests covering:
+
+- ReviewCard component rendering and functionality
+- SearchBar user interactions and debouncing
+- ReviewsList loading states and pagination
+- Custom hook state management
+
+Run tests with:
+```bash
+npm test
+```
+
+## Getting Started
+
+### Prerequisites
+- Node.js (v20.10.0 or higher)
+- npm or yarn
+
+### Installation
+
+1. Clone the repository
+   ```bash
+   git clone <repository-url>
+   cd revvue-coding-challenge
+   ```
+
+2. Install dependencies
+   ```bash
+   npm install
+   ```
+
+3. Start the development server
+   ```bash
+   npm run dev
+   ```
+
+4. Open your browser and navigate to `http://localhost:5173`
+
+### Available Scripts
+
+- `npm run dev` - Start development server
+- `npm run build` - Build for production
+- `npm run test` - Run unit tests
+- `npm run lint` - Run ESLint
+- `npm run preview` - Preview production build
+
+## API Integration
+
+The application integrates with the GraphQL API at `https://app.revvue.ai/graphql/` using the `dummyReviews` query with `limit` and `offset` parameters.
+
+## License
+
+This project is part of the Revvue AI coding challenge.
